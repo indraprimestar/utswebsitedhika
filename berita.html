@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SMA Nusantara Bangsa — Berita & Pengumuman</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+  <style>
+    .news-section {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 4rem 2rem;
+    }
+
+    .news-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+    }
+
+    .news-card {
+      background: var(--white);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      overflow: hidden;
+      border: 1px solid var(--cream-dark);
+      transition: transform 0.25s, box-shadow 0.25s;
+      cursor: pointer;
+    }
+
+    .news-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .news-thumb {
+      position: relative;
+      overflow: hidden;
+      min-height: 200px;
+      background: linear-gradient(135deg, var(--navy), var(--navy-mid));
+    }
+
+    .news-thumb img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    .news-body {
+      padding: 2rem;
+    }
+
+    .news-meta {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .news-cat {
+      background: rgba(201, 150, 43, 0.12);
+      color: var(--gold);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.75rem;
+      border-radius: 100px;
+      border: 1px solid rgba(201, 150, 43, 0.25);
+    }
+
+    .news-date {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .news-body h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      color: var(--navy);
+      margin-bottom: 0.6rem;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .news-body p {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      line-height: 1.75;
+      margin-bottom: 1rem;
+    }
+
+    .news-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: var(--gold);
+      font-size: 0.83rem;
+      font-weight: 600;
+      text-decoration: none;
+      letter-spacing: 0.03em;
+      transition: gap 0.2s;
+    }
+
+    .news-link:hover {
+      gap: 0.7rem;
+    }
+
+    /* Event Banner */
+    .event-banner {
+      background: linear-gradient(135deg, var(--navy) 0%, #1a3a70 100%);
+      border-radius: 16px;
+      padding: 2.5rem 3rem;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 2rem;
+      align-items: center;
+      border: 1px solid rgba(201, 150, 43, 0.25);
+      margin-top: 2.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .event-banner::before {
+      content: '';
+      position: absolute;
+      right: -40px;
+      top: -40px;
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      background: rgba(201, 150, 43, 0.08);
+    }
+
+    .event-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: rgba(201, 150, 43, 0.2);
+      color: var(--gold-light);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.9rem;
+      border-radius: 100px;
+      margin-bottom: 0.75rem;
+      border: 1px solid rgba(201, 150, 43, 0.3);
+    }
+
+    .event-banner h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: var(--white);
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .event-banner p {
+      font-size: 0.875rem;
+      color: rgba(255, 255, 255, 0.65);
+      line-height: 1.65;
+    }
+
+    .event-date-box {
+      background: var(--gold);
+      border-radius: 12px;
+      padding: 1.25rem 1.5rem;
+      text-align: center;
+      flex-shrink: 0;
+      min-width: 90px;
+    }
+
+    .event-day {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: var(--navy);
+      line-height: 1;
+    }
+
+    .event-month {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--navy);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-top: 0.2rem;
+    }
+
+    @media (max-width: 768px) {
+      .news-card {
+        grid-template-columns: 1fr;
+      }
+
+      .news-thumb {
+        min-height: 160px;
+      }
+
+      .event-banner {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="nav-inner">
+      <a href="index.html" class="logo">
+        <div class="logo-emblem">SN</div>
+        <div class="logo-text">
+          <span class="school-name">SMA Nusantara Bangsa</span>
+          <span class="school-tagline">Mencerdaskan · Membentuk Karakter</span>
+        </div>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Beranda</a></li>
+        <li><a href="berita.html" class="active">Berita</a></li>
+        <li><a href="kontak.html">Kontak</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <div class="page-header">
+    <div class="section-label" style="justify-content:center">Informasi Terkini</div>
+    <h1>Berita &amp; Pengumuman</h1>
+    <p>Ikuti perkembangan terbaru seputar kegiatan akademik, prestasi siswa, dan informasi penting dari SMA Nusantara
+      Bangsa.</p>
+  </div>
+
+  <div class="news-section">
+    <div class="news-grid">
+
+      <!-- Berita 1 -->
+      <div class="news-card">
+        <div class="news-thumb">
+          <img src="assets/berita-1.jpg" alt="Prestasi OSN">
+        </div>
+        <div class="news-body">
+          <div class="news-meta">
+            <span class="news-cat">Prestasi</span>
+            <span class="news-date">15 November 2024</span>
+          </div>
+          <h2>Siswa SMANB Raih Juara 1 OSN Matematika Tingkat Provinsi Jawa Tengah</h2>
+          <p>Ahmad Fauzan, siswa kelas XI IPA 2, berhasil meraih juara pertama dalam Olimpiade Sains Nasional bidang
+            Matematika tingkat Provinsi Jawa Tengah yang diselenggarakan di Semarang. Prestasi gemilang ini menjadi
+            kebanggaan seluruh civitas akademika SMA Nusantara Bangsa.</p>
+          <a href="#" class="news-link">Baca Selengkapnya →</a>
+        </div>
+      </div>
+
+      <!-- Berita 2 -->
+      <div class="news-card">
+        <div class="news-thumb">
+          <img src="assets/berita-2.jpg" alt="Kurikulum Merdeka">
+        </div>
+        <div class="news-body">
+          <div class="news-meta">
+            <span class="news-cat">Akademik</span>
+            <span class="news-date">8 November 2024</span>
+          </div>
+          <h2>SMANB Resmi Implementasikan Kurikulum Merdeka Belajar Secara Penuh</h2>
+          <p>Memasuki tahun ajaran baru, SMA Nusantara Bangsa secara resmi mengimplementasikan Kurikulum Merdeka Belajar
+            secara menyeluruh di semua jenjang kelas. Program ini memberikan fleksibilitas lebih bagi siswa dalam
+            memilih mata pelajaran pilihan sesuai minat dan bakat masing-masing.</p>
+          <a href="#" class="news-link">Baca Selengkapnya →</a>
+        </div>
+      </div>
+
+      <!-- Berita 3 -->
+      <div class="news-card">
+        <div class="news-thumb">
+          <img src="assets/berita-3.jpg" alt="Festival Seni">
+        </div>
+        <div class="news-body">
+          <div class="news-meta">
+            <span class="news-cat">Kegiatan</span>
+            <span class="news-date">1 November 2024</span>
+          </div>
+          <h2>Festival Seni &amp; Budaya Tahunan SMANB 2024 Berlangsung Meriah</h2>
+          <p>Festival Seni &amp; Budaya Tahunan SMA Nusantara Bangsa tahun ini berlangsung dengan sangat meriah. Lebih
+            dari 500 siswa turut berpartisipasi dalam berbagai penampilan seni, mulai dari tari tradisional, teater,
+            paduan suara, hingga pameran karya visual.</p>
+          <a href="#" class="news-link">Baca Selengkapnya →</a>
+        </div>
+      </div>
+
+    </div><!-- tutup news-grid -->
+
+    <!-- Event Banner -->
+    <div class="event-banner">
+      <div>
+        <div class="event-tag">🔔 Pengumuman Penting</div>
+        <h3>Penerimaan Peserta Didik Baru (PPDB) Tahun Ajaran 2025/2026</h3>
+        <p>SMA Nusantara Bangsa membuka pendaftaran siswa baru untuk tahun ajaran 2025/2026. Pendaftaran dapat
+          dilakukan secara online maupun datang langsung ke sekretariat sekolah. Kuota terbatas — daftarkan putra-putri
+          Anda sekarang!</p>
+        <br>
+        <a href="kontak.html" class="hero-cta" style="font-size:0.82rem;padding:0.65rem 1.5rem">Hubungi Kami →</a>
+      </div>
+      <div class="event-date-box">
+        <div class="event-day">01</div>
+        <div class="event-month">Jan 2025</div>
+      </div>
+    </div>
+
+  </div><!-- tutup news-section -->
+  <footer>
+    <div class="footer-inner">
+      <ul class="footer-links">
+        <li><a href="index.html">Beranda</a></li>
+        <li><a href="berita.html">Berita</a></li>
+        <li><a href="kontak.html">Kontak</a></li>
+      </ul>
+      <p class="footer-copy">© 2026 <strong>SMA Nusantara Bangsa</strong>. Semua hak dilindungi undang-undang.</p>
+    </div>
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.animation = 'fadeSlideUp 0.6s ease both';
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.news-card').forEach(el => {
+      el.style.opacity = '0';
+      observer.observe(el);
+    });
+  </script>
+
+</body>
+
+</html>
